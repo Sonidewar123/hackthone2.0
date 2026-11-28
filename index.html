@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearDose Demo</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Tesseract.js CDN -->
+  <script src="https://unpkg.com/tesseract.js@v4.0.2/dist/tesseract.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>ClearDose – Prescription to Schedule</h1>
+  </header>
+
+  <main>
+    <!-- Step 1: Capture / Upload -->
+    <section id="capture-section">
+      <h2>1. Capture or Upload Prescription</h2>
+      <input type="file" id="image-input" accept="image/*" />
+      <p id="capture-help" class="help-text">
+        Choose a clear photo or scan. The image should contain the full page without glare.
+      </p>
+    </section>
+
+    <!-- Step 2: OCR & Review -->
+    <section id="ocr-section" class="hidden">
+      <h2>2. OCR Extraction & Review</h2>
+      <div id="ocr-status">Running OCR…</div>
+      <div id="ocr-result" class="editable-cards"></div>
+      <button id="confirm-btn" disabled>Confirm All Fields</button>
+    </section>
+
+    <!-- Step 3: Schedule -->
+    <section id="schedule-section" class="hidden">
+      <h2>3. Confirmed Schedule</h2>
+      <div id="schedule-view"></div>
+      <button id="enable-reminders-btn">Enable Reminders</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
